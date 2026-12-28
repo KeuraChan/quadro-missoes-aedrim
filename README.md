@@ -13,15 +13,18 @@ js/app.js          Monta os papéis a partir dos dados e ajusta o tamanho das le
 js/audio.js        Músicas, som do papel e volume
 js/entrada.js      Portas da taverna e controle de som
 data/missoes.js    As missões (é o único arquivo que muda no dia a dia)
+musicas/           Músicas do site: toca qualquer áudio que estiver aqui
+data/musicas.json  Lista das músicas, preenchida sozinha pelo GitHub Pages
 img/cartazes/      Ilustrações dos cartazes de caçada e procurado
 img/               Quadro, papel, selo, marca d'água do emblema e imagens da entrada
 ```
 
 ## Entrada, som e o quadro de tempo livre
 
-A abertura com as portas e o som seguem o [quadro de missões de tempo livre](https://keurachan.github.io/quadroMissoesRevival/), e um botão no canto inferior direito leva até ele.
+A abertura com as portas e as regras de volume seguem o [quadro de missões de tempo livre](https://keurachan.github.io/quadroMissoesRevival/), e a placa de madeira no quadro leva até ele.
 
-- As músicas tocam direto daquele site (pasta `music/`), sem cópia aqui. Se um arquivo mudar de nome lá, troque a lista em `js/audio.js`.
+- **Para mudar as músicas, mude os arquivos da pasta `musicas/`:** pode incluir, apagar, trocar e renomear, com qualquer nome. Vale MP3, OGG, M4A e WAV, soltos na pasta, sem subpastas. Não há lista para editar: o GitHub Pages monta `data/musicas.json` a cada publicação da `main`.
+- Por isso o repositório não pode ter o arquivo `.nojekyll`, que desliga essa montagem. Se a lista falhar, o site pergunta os nomes à API do GitHub.
 - O volume começa em 35% e fica salvo no navegador com a mesma chave do outro site, então vale nos dois. O som do papel toca a 63% do volume da música.
 
 ## Formato das missões

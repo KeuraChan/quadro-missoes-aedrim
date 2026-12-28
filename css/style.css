@@ -258,6 +258,55 @@ body::before {
   white-space: nowrap;
 }
 
+/* ---------- placa que leva ao quadro de tempo livre ---------- */
+
+/* cobre o quadro só para a placa medir em % dele; fica acima dos papéis arrastados */
+.lugar-da-placa {
+  position: absolute;
+  inset: 0;
+  z-index: 100000;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.placa {
+  position: absolute;
+  right: 1.6cqw;
+  bottom: 1.1cqw;
+  width: 20cqw;
+  aspect-ratio: 3.8;
+  font-size: 1.68cqw;
+  text-decoration: none;
+  pointer-events: auto;
+  transform: rotate(-2.5deg);
+  transform-origin: 8% 50%;
+  transition: transform .25s ease-out;
+}
+.placa:is(:hover, :focus-visible) { transform: rotate(0) translateX(.4cqw); }
+.placa:focus-visible { outline: 3px solid #ffd97a; outline-offset: 3px; }
+
+.placa-tabua, .placa-sombra {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(1% 7%, 30% 3%, 62% 6%, 87% 2%, 100% 50%, 88% 97%, 55% 94%, 24% 98%, 0 93%, 1.6% 62%, 0 40%);
+}
+/* a sombra desfocada fica numa camada própria, porque o recorte da tábua a cortaria */
+.placa-sombra { background: #000; opacity: .75; transform: translate(.25em, .4em); clip-path: none; inset: 6% 7% 4% 1%; filter: blur(.3em); }
+.placa-tabua {
+  display: grid;
+  place-items: center;
+  padding-right: 2.5%;
+  background:
+    radial-gradient(circle at 4% 50%, #a59c90 0 .1em, #4a443c .17em, #1c1814 .25em, transparent .29em),
+    radial-gradient(circle at 93.5% 50%, #a59c90 0 .1em, #4a443c .17em, #1c1814 .25em, transparent .29em),
+    linear-gradient(rgb(255 226 170 / .5), rgb(255 205 130 / .2) 16% 78%, rgb(20 8 0 / .55)),
+    url("../img/quadro.jpg") 11% 6.9% / 640% auto;
+  color: #1c0b02;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 .06em 0 rgb(255 226 170 / .55);
+}
+
 /* ---------- leitura de perto ---------- */
 
 .leitura {
@@ -447,32 +496,23 @@ body::before {
 .entrar:active { transform: translateY(4px); box-shadow: 0 2px 0 #6b4a12, 0 6px 16px rgb(0 0 0 / .7); }
 @keyframes chamar { 50% { filter: brightness(1.15); } }
 
-/* ---------- som e passagem para o outro quadro ---------- */
+/* ---------- som ---------- */
 
-.controle-som,
-.outro-quadro {
+.controle-som {
   position: fixed;
+  left: 10px;
   bottom: calc(10px + env(safe-area-inset-bottom));
   z-index: 20;
   display: flex;
   align-items: center;
+  gap: 4px;
   height: 40px;
+  padding-right: 12px;
   background: rgb(20 12 5 / .85);
   border: 1px solid rgb(232 184 96 / .5);
   border-radius: 4px;
   color: var(--ouro-claro);
 }
-.controle-som { left: 10px; gap: 4px; padding-right: 12px; }
-.outro-quadro {
-  right: 10px;
-  padding: 0 14px;
-  font-size: 1.1rem;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.outro-quadro:hover { color: #fff; border-color: var(--ouro); }
-
 .silenciar {
   width: 40px;
   height: 38px;
@@ -511,7 +551,7 @@ body::before {
   border-radius: 50%;
   background: var(--ouro-claro);
 }
-:is(.entrar, .silenciar, .volume, .outro-quadro):focus-visible { outline: 2px solid #fff0c8; outline-offset: 3px; }
+:is(.entrar, .silenciar, .volume):focus-visible { outline: 2px solid #fff0c8; outline-offset: 3px; }
 
 /* ---------- celular: papéis em sequência, com a madeira ao fundo ---------- */
 
@@ -524,7 +564,10 @@ body::before {
     background-size: auto 104%;
     filter: brightness(.8);
   }
-  .quadro { width: 100%; min-height: 100svh; aspect-ratio: auto; background: none; overflow-x: clip; }
+  .quadro { display: flex; flex-direction: column; width: 100%; min-height: 100svh; aspect-ratio: auto; background: none; overflow-x: clip; }
+  /* no celular a placa fica no alto, antes dos papéis */
+  .lugar-da-placa { position: relative; inset: auto; order: -1; height: 84px; }
+  .placa { right: auto; left: calc(50% - 130px); bottom: 0; width: 260px; font-size: 23px; }
   .area {
     position: static;
     width: 100%;

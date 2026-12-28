@@ -19,14 +19,6 @@ img/cartazes/      Ilustrações dos cartazes de caçada e procurado
 img/               Quadro, papel, selo, marca d'água do emblema e imagens da entrada
 ```
 
-## Entrada, som e o quadro de tempo livre
-
-A abertura com as portas e as regras de volume seguem o [quadro de missões de tempo livre](https://keurachan.github.io/quadroMissoesRevival/), e a placa de madeira no quadro leva até ele.
-
-- **Para mudar as músicas, mude os arquivos da pasta `musicas/`:** pode incluir, apagar, trocar e renomear, com qualquer nome. Vale MP3, OGG, M4A e WAV, soltos na pasta, sem subpastas. Não há lista para editar: o GitHub Pages monta `data/musicas.json` a cada publicação da `main`.
-- Por isso o repositório não pode ter o arquivo `.nojekyll`, que desliga essa montagem. Se a lista falhar, o site pergunta os nomes à API do GitHub.
-- O volume começa em 35% e fica salvo no navegador com a mesma chave do outro site, então vale nos dois. O som do papel toca a 63% do volume da música.
-
 ## Formato das missões
 
 `data/missoes.js` contém `window.MISSOES = [ ... ];`, em UTF-8. O que está entre o primeiro `[` depois do `=` e o último `]` é JSON puro: aspas duplas e sem vírgula sobrando. A ordem da lista é a ordem dos papéis: os últimos ficam por cima.

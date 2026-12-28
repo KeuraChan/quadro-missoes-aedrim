@@ -24,6 +24,7 @@ img/               Quadro, papel, selo, marca d'água do emblema e imagens da en
 A abertura com as portas e as regras de volume seguem o [quadro de missões de tempo livre](https://keurachan.github.io/quadroMissoesRevival/), e a placa de madeira no quadro leva até ele.
 
 - **Para mudar as músicas, mude os arquivos da pasta `musicas/`:** pode incluir, apagar, trocar e renomear, com qualquer nome. Vale MP3, OGG, M4A e WAV, soltos na pasta, sem subpastas. Não há lista para editar: o GitHub Pages monta `data/musicas.json` a cada publicação da `main`.
+- Para enviar, há dois caminhos: commit e push da pasta `musicas/` no computador, ou [arrastar os arquivos na página do GitHub](https://github.com/KeuraChan/quadro-missoes-aedrim/upload/desenvolvimento/musicas), que aceita até 25 MB por arquivo. O editor de missões não envia músicas.
 - Por isso o repositório não pode ter o arquivo `.nojekyll`, que desliga essa montagem. Se a lista falhar, o site pergunta os nomes à API do GitHub.
 - O volume começa em 35% e fica salvo no navegador com a mesma chave do outro site, então vale nos dois. O som do papel toca a 63% do volume da música.
 

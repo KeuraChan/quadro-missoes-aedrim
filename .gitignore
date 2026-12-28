@@ -1,0 +1,8 @@
+# configuração local do Claude (não faz parte do site)
+.claude/
+
+# o editor em Python é de uso pessoal e fica fora do repositório
+*.py
+*.pyw
+*.bat
+__pycache__/

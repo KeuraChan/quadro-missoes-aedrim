@@ -1,0 +1,327 @@
+:root {
+  --tinta: #24170d;
+  --tinta-suave: #4a3220;
+  --gotica: "Grenze Gotisch", "Old English Text MT", serif;
+  --titulo: "Pirata One", "Old English Text MT", serif;
+  --mao: "Fondamento", "Segoe Script", cursive;
+  --assinatura: "Mrs Saint Delafield", "Segoe Script", cursive;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #100d0b;
+  color: var(--tinta);
+  font-family: var(--gotica);
+}
+
+/* preenche as sobras da tela com a própria parede, escurecida */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -40px;
+  background: url("../img/quadro.jpg") center / cover;
+  filter: blur(18px) brightness(.35);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- quadro ---------- */
+
+.quadro {
+  position: relative;
+  width: min(100vw, 100svh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  background: url("../img/quadro.jpg") center / 100% 100%;
+}
+
+/* a madeira, sem a moldura; as medidas estão no README */
+.area {
+  position: absolute;
+  left: 7.266%;
+  top: 4.167%;
+  width: 85.234%;
+  height: 91.319%;
+  container-type: size;
+}
+
+.aviso {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 2rem;
+  text-align: center;
+  font-size: clamp(1.3rem, 3vw, 2.4rem);
+  color: #f3e2c0;
+  text-shadow: 0 2px 6px #000, 0 0 20px #000;
+}
+.aviso[hidden] { display: none; }
+
+/* ---------- papel ---------- */
+
+.papel {
+  --largura: 15.3;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+.papel.cacada, .papel.procurado { --largura: 12; }
+.papel.fragmento { --largura: 16; }
+
+.area .papel {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--largura) * var(--tamanho) * 1cqw);
+  transform: translate(-50%, -50%) rotate(calc(var(--giro) * 1deg));
+  transition: transform .22s ease-out;
+}
+.area .papel:is(:hover, :focus-visible) {
+  transform: translate(-50%, -52%) rotate(calc(var(--giro) * .3deg)) scale(1.05);
+}
+.papel:focus-visible { outline: 3px solid #ffd97a; outline-offset: 3px; }
+
+/* A sombra é uma camada à parte: um filter no .papel faz o Chromium
+   sumir com o que tem opacidade ou mistura dentro dele. */
+.sombra {
+  position: absolute;
+  inset: 0;
+  transform: translate(3px, 7px);
+  filter: blur(6px);
+  opacity: .7;
+}
+.sombra > span { position: absolute; inset: 2% 3%; background: #000; }
+.fragmento .sombra > span { inset: 0; }
+
+.folha {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 418 / 596;
+  container-type: size;
+  background: url("../img/papel.png") center / 100% 100%;
+}
+
+.marca {
+  position: absolute;
+  left: 9%;
+  top: 15%;
+  width: 82%;
+}
+
+.prego {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 2.6cqw;
+  width: 5.4cqw;
+  aspect-ratio: 1;
+  margin-left: -2.7cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b9b2a8, #5b554e 38%, #26221e 78%);
+  box-shadow: .6cqw 1.2cqw 1.6cqw rgb(0 0 0 / .6);
+}
+
+/* --f é o tamanho da letra em % da largura do papel; js/app.js diminui até o texto caber */
+.miolo {
+  position: absolute;
+  inset: 11cqw 10.5cqw 8cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  overflow: hidden;
+  font-size: calc(var(--f) * 1cqw);
+  line-height: 1.18;
+}
+.texto { white-space: pre-line; }
+.miolo > * { flex: none; display: block; max-width: 100%; }
+.papel.apertado .miolo { overflow-wrap: anywhere; }
+
+.contrato .texto { margin: auto 0; font-weight: 500; }
+.contrato .titulo {
+  font-family: var(--titulo);
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+.recompensas { display: block; font-weight: 600; font-size: .92em; line-height: 1.12; }
+.recompensas > span { display: block; }
+.recompensas.unica { font-size: 1.45em; line-height: 1; }
+
+.selo { width: 24cqw; aspect-ratio: 343 / 320; }
+
+/* ---------- cartazes ---------- */
+
+.cartaz .marca { display: none; }
+.cartaz .miolo {
+  inset: 9.5cqw 8.5cqw 8cqw;
+  padding: 2.5cqw 2.5cqw 3cqw;
+  border: .7cqw solid rgb(36 23 13 / .8);
+  gap: 1cqw;
+}
+.chamada {
+  font-family: var(--titulo);
+  font-size: 18cqw;
+  line-height: 1;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.cartaz .retrato {
+  flex: 1 1 0;
+  min-height: 38cqw;
+  width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.sem-retrato {
+  display: grid;
+  place-content: center;
+  font-family: var(--titulo);
+  font-size: 46cqw;
+  line-height: 1;
+  opacity: .3;
+}
+.cartaz .titulo {
+  font-family: var(--titulo);
+  font-size: 1.35em;
+  line-height: .95;
+  text-transform: uppercase;
+}
+.cartaz .texto { font-weight: 600; line-height: 1.05; }
+.cartaz .recompensas.unica { font-size: 1.6em; }
+.cartaz .selo { position: absolute; right: 1cqw; bottom: 1cqw; width: 18cqw; }
+
+/* ---------- fragmentos ---------- */
+
+.fragmento .folha {
+  aspect-ratio: 1 / .38;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgb(110 62 20 / .38)),
+    url("../img/papel.png") var(--corte, 50% 40%) / 135% auto;
+}
+.fragmento .marca { left: 30%; top: -18%; width: 52%; }
+.fragmento .prego { top: 1.4cqw; width: 3.6cqw; margin-left: -1.8cqw; }
+.fragmento .miolo {
+  inset: 6cqw 6cqw 3.5cqw;
+  font-family: var(--mao);
+  font-style: italic;
+  text-align: left;
+  align-items: stretch;
+  line-height: 1.12;
+}
+.fragmento .pe {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4cqw;
+  padding-bottom: .3em;
+}
+.fragmento .recompensas, .fragmento .recompensas.unica { font-size: 1.05em; }
+.assinatura {
+  font-family: var(--assinatura);
+  font-style: normal;
+  font-size: 1.7em;
+  line-height: 1;
+  margin-bottom: -.2em;
+  padding: 0 1cqw;
+  color: var(--tinta-suave);
+  white-space: nowrap;
+}
+
+/* ---------- leitura de perto ---------- */
+
+.leitura {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 12px;
+  border: 0;
+  background: none;
+}
+.leitura[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.leitura::backdrop { background: rgb(8 5 3 / .78); }
+.leitura-papel { width: min(92vw, (100svh - 90px) * .7013, 620px); }
+.leitura-papel:has(.fragmento) { width: min(94vw, 760px); }
+.leitura-papel .papel { width: 100%; cursor: zoom-out; }
+.leitura-papel .papel:focus-visible { outline: none; }
+.leitura[open] .leitura-papel { animation: chegar .22s ease-out; }
+@keyframes chegar { from { transform: scale(.85); opacity: 0; } }
+
+.fechar {
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 1px solid #a9793f;
+  border-radius: 4px;
+  background: #2c1b10;
+  color: #f3e2c0;
+  font: 500 1.25rem var(--gotica);
+  cursor: pointer;
+}
+.fechar:is(:hover, :focus-visible) { background: #4a2d19; }
+
+/* ---------- celular: papéis em sequência, com a madeira ao fundo ---------- */
+
+@media (max-width: 760px) and (orientation: portrait) {
+  body { display: block; overflow: auto; }
+  body::before {
+    inset: 0;
+    height: 100lvh;
+    background-position: 50.7% center;
+    background-size: auto 104%;
+    filter: brightness(.8);
+  }
+  .quadro { width: 100%; min-height: 100svh; aspect-ratio: auto; background: none; }
+  .area {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 20px 10px 32px;
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px 10px;
+  }
+  .area .papel {
+    position: static;
+    width: calc(50% - 5px);
+    transform: rotate(calc(var(--giro) * 1deg));
+  }
+  .area .papel.fragmento { width: 88%; }
+  .area .papel:is(:hover, :focus-visible) { transform: rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area .papel { transition: none; }
+  .leitura[open] .leitura-papel { animation: none; }
+}

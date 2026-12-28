@@ -23,8 +23,8 @@ window.MISSOES = [
     "recompensas": ["300 po"],
     "imagem": "",
     "selo": false,
-    "x": 22.8,
-    "y": 32.6,
+    "x": 22.1,
+    "y": 32,
     "tamanho": 1,
     "giro": 1
   },
@@ -51,8 +51,8 @@ window.MISSOES = [
     "recompensas": ["8000 po"],
     "imagem": "",
     "selo": true,
-    "x": 61.6,
-    "y": 19.8,
+    "x": 55,
+    "y": 19.3,
     "tamanho": 1,
     "giro": -0.5
   },
@@ -93,8 +93,8 @@ window.MISSOES = [
     "recompensas": ["1000 po"],
     "imagem": "",
     "selo": true,
-    "x": 28.9,
-    "y": 67.1,
+    "x": 28.3,
+    "y": 74.8,
     "tamanho": 0.88,
     "giro": -1.5
   },
@@ -107,10 +107,10 @@ window.MISSOES = [
     "recompensas": ["100 po"],
     "imagem": "",
     "selo": true,
-    "x": 8.6,
-    "y": 78.3,
+    "x": 10.7,
+    "y": 71.8,
     "tamanho": 0.93,
-    "giro": 1
+    "giro": 12
   },
   {
     "id": "procurado-1",
@@ -121,9 +121,9 @@ window.MISSOES = [
     "recompensas": ["5000 po"],
     "imagem": "",
     "selo": false,
-    "x": 72.7,
+    "x": 66.5,
     "y": 82.5,
-    "tamanho": 1,
+    "tamanho": 0.9,
     "giro": -1
   },
   {
@@ -151,7 +151,7 @@ window.MISSOES = [
     "selo": false,
     "x": 89.3,
     "y": 77,
-    "tamanho": 1,
-    "giro": -1.5
+    "tamanho": 0.85,
+    "giro": -9
   }
 ];

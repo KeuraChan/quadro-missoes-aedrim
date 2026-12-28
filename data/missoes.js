@@ -145,7 +145,7 @@ window.MISSOES = [
     "tipo": "fragmento",
     "titulo": "",
     "texto": "Coletar 40 essências de elementais de gelo",
-    "contato": "",
+    "contato": "Elian",
     "recompensas": ["40 po"],
     "imagem": "",
     "selo": false,

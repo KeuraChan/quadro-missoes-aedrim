@@ -35,9 +35,9 @@ function numero(v, padrao, min, max) {
   return Math.min(max, Math.max(min, Number.isFinite(n) ? n : padrao));
 }
 
-/** Deixa a missão com todos os campos, ou devolve null se não der para mostrar. */
+/** Deixa a missão com todos os campos, ou devolve null se estiver oculta ou não der para mostrar. */
 function preparar(m) {
-  if (!m || !TIPOS.includes(m.tipo)) return null;
+  if (!m || m.oculta === true || !TIPOS.includes(m.tipo)) return null;
   return {
     id: String(m.id ?? ""),
     tipo: m.tipo,

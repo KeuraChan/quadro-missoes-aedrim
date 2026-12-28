@@ -32,8 +32,11 @@ img/               Quadro, papel, selo e marca d'água do emblema
 | `x`, `y` | número 0 a 100 | Centro do papel, em % da largura e da altura da área de madeira |
 | `tamanho` | número | Escala do papel. 1 é o normal; aceita de 0.5 a 2 |
 | `giro` | número | Inclinação em graus. Positivo gira no sentido do relógio |
+| `oculta` | true/false | Opcional. `true` tira a missão do quadro sem apagar. Sem o campo, ela aparece |
 
 Campos opcionais podem vir vazios (`""`, `[]`) ou faltar. `id`, `tipo`, `x` e `y` são obrigatórios.
+
+Uma missão oculta some da página, mas continua escrita em `data/missoes.js`, que é público.
 
 ### Medidas, para desenhar uma prévia
 

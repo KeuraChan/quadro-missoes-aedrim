@@ -1,23 +1,36 @@
 "use strict";
 
 /**
- * Música da taverna e som do papel, com as mesmas regras do quadro de tempo livre
- * (js/audio.js do quadroMissoesRevival).
+ * Música da taverna e som do papel, com as mesmas regras de volume do quadro de tempo livre.
  *
- * As músicas tocam direto daquele site, sem cópia neste repositório. Se um arquivo
- * mudar de nome lá, troque aqui também; enquanto isso, o site pula para outra faixa.
+ * Toca ao acaso qualquer áudio da pasta musicas/. Para mudar as músicas, basta mudar os
+ * arquivos: um site estático não consegue listar uma pasta, então quem monta a lista é o
+ * GitHub Pages, a cada publicação, em data/musicas.json.
  */
 const Som = (() => {
-  const PASTA = "https://keurachan.github.io/quadroMissoesRevival/music/";
-  const MUSICAS = [
-    "kaazoom-embers-on-the-flagstone-full-version-medieval-tavern-rpg-music-616112.mp3",
-    "turning_pages-pure-tavern-not-lo-fi-483972.mp3",
-    "Creep (Bardcore Medieval Style with Vocals).mp3",
-    "Metallica - Nothing Else Matters - Medieval Style - Bardcore.mp3",
-    "My Chemical Romance - I'm Not Okay (I Promise) [Medieval Style Cover Bardcore].mp3",
-    "Pumped Up Kicks (Bardcore Medieval Style with Vocals - Original by Cornelius Link).mp3",
-    "System of a Down - Toxicity - Medieval Style - Bardcore.mp3",
-  ];
+  const PASTA = "musicas/";
+  const AUDIO = /\.(mp3|ogg|oga|opus|m4a|aac|wav|flac)$/i;
+  const NO_AR = location.hostname.endsWith(".github.io");
+  // Reserva, para quando a lista não vem pronta (como ao abrir o site no computador)
+  const API = "https://api.github.com/repos/KeuraChan/quadro-missoes-aedrim/contents/musicas?ref="
+    + (NO_AR ? "main" : "desenvolvimento");
+
+  async function listar() {
+    try {
+      const caminhos = await (await fetch("data/musicas.json", { cache: "no-cache" })).json();
+      return caminhos.filter(Boolean).map((c) => c.split("/musicas/")[1]);
+    } catch { /* fora do GitHub Pages o arquivo ainda é só o modelo */ }
+    try {
+      return (await (await fetch(API)).json()).map((a) => a.name);
+    } catch {
+      return []; // sem lista, o site fica só com o som do papel
+    }
+  }
+
+  let musicas = [];
+  const lista = listar().then((nomes) => {
+    musicas = nomes.filter((n) => AUDIO.test(n) && !n.includes("/"));
+  });
 
   // A chave é a mesma do outro quadro: como os dois sites ficam no mesmo endereço,
   // o volume escolhido em um vale no outro.
@@ -39,7 +52,7 @@ const Som = (() => {
 
   function sortear() {
     let i;
-    do i = Math.floor(Math.random() * MUSICAS.length); while (i === ultima);
+    do i = Math.floor(Math.random() * musicas.length); while (i === ultima && musicas.length > 1);
     ultima = i;
     return i;
   }
@@ -56,7 +69,8 @@ const Som = (() => {
   }
 
   function tocar(doMeio) {
-    musica.src = PASTA + encodeURIComponent(MUSICAS[sortear()]);
+    if (!musicas.length) return;
+    musica.src = PASTA + encodeURIComponent(musicas[sortear()]);
     musica.volume = 0;
     if (doMeio) {
       musica.addEventListener("loadedmetadata", () => {
@@ -77,10 +91,11 @@ const Som = (() => {
         musica.addEventListener("playing", () => { falhas = 0; });
         musica.addEventListener("ended", () => tocar(false));
         musica.addEventListener("error", () => {
-          if (++falhas < MUSICAS.length) tocar(false);
+          if (++falhas < musicas.length) tocar(false);
         });
       }
-      tocar(true);
+      if (musicas.length) tocar(true);
+      else lista.then(() => tocar(true)); // a lista ainda está chegando
     },
 
     volume: () => volume,

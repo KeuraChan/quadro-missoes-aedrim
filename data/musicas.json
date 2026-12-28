@@ -1,0 +1,8 @@
+---
+# O GitHub Pages preenche esta lista sozinho com o que houver em musicas/ a cada publicação.
+# Não precisa editar. As duas linhas de traços são o que faz isso funcionar.
+---
+[
+{% for f in site.static_files %}{% if f.path contains "/musicas/" %}{{ f.path | jsonify }},
+{% endif %}{% endfor %}null
+]

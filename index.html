@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quadro de Missões de Aedrim</title>
+  <meta name="description" content="As missões disponíveis no quadro da guilda, em Aedrim.">
+  <meta name="theme-color" content="#15100c">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" as="image" href="img/quadro.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fondamento:ital@0;1&family=Grenze+Gotisch:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Pirata+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="quadro">
+    <h1 class="oculto">Quadro de Missões de Aedrim</h1>
+    <div class="area" id="area"></div>
+    <p class="aviso" id="aviso" hidden></p>
+    <noscript><p class="aviso">Ative o JavaScript para ver as missões.</p></noscript>
+  </main>
+
+  <dialog class="leitura" id="leitura" aria-label="Missão">
+    <div class="leitura-papel" id="leitura-papel"></div>
+    <button class="fechar" type="button">Devolver ao quadro</button>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

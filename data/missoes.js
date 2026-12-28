@@ -110,7 +110,7 @@ window.MISSOES = [
     "x": 10.7,
     "y": 71.8,
     "tamanho": 0.93,
-    "giro": 12
+    "giro": 90
   },
   {
     "id": "procurado-1",

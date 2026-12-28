@@ -8,6 +8,10 @@ const LETRA_MINIMA = 3;
 const FONTES = ["500 16px 'Grenze Gotisch'", "600 16px 'Grenze Gotisch'", "16px 'Pirata One'",
   "italic 16px Fondamento", "16px 'Mrs Saint Delafield'"];
 
+const FOLGA_DO_CLIQUE = 6; // em pixels; menos que isso é clique, não arrasto
+const EM_SEQUENCIA = matchMedia("(max-width: 760px) and (orientation: portrait)"); // igual ao style.css
+let camada = 0;
+
 const area = document.getElementById("area");
 const aviso = document.getElementById("aviso");
 const leitura = document.getElementById("leitura");
@@ -155,11 +159,59 @@ function abrir(m) {
   ajustar(papel);
 }
 
+/**
+ * Deixa arrastar o papel pelo quadro. Vale só para quem está vendo: ao recarregar, tudo volta ao lugar.
+ * No celular em pé os papéis ficam em sequência e o dedo rola a página, então ali não se arrasta.
+ */
+function arrastavel(papel, m) {
+  let inicio = null;
+  let arrastou = false;
+
+  papel.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !e.isPrimary || EM_SEQUENCIA.matches) return;
+    arrastou = false;
+    inicio = { id: e.pointerId, px: e.clientX, py: e.clientY, x: m.x, y: m.y };
+    papel.setPointerCapture(e.pointerId); // já aqui, para um puxão rápido não escapar do papel
+  });
+
+  papel.addEventListener("pointermove", (e) => {
+    if (!inicio || e.pointerId !== inicio.id) return;
+    const dx = e.clientX - inicio.px;
+    const dy = e.clientY - inicio.py;
+    if (!arrastou) {
+      if (Math.hypot(dx, dy) < FOLGA_DO_CLIQUE) return;
+      arrastou = true;
+      papel.classList.add("arrastando");
+      papel.style.zIndex = ++camada;
+    }
+    const quadro = area.getBoundingClientRect();
+    m.x = numero(inicio.x + (dx / quadro.width) * 100, m.x, 0, 100);
+    m.y = numero(inicio.y + (dy / quadro.height) * 100, m.y, 0, 100);
+    papel.style.setProperty("--x", m.x);
+    papel.style.setProperty("--y", m.y);
+  });
+
+  const soltar = (e) => {
+    if (!inicio || e.pointerId !== inicio.id) return;
+    inicio = null;
+    papel.classList.remove("arrastando");
+    setTimeout(() => { arrastou = false; }); // depois do clique que o navegador dispara ao soltar
+  };
+  papel.addEventListener("pointerup", soltar);
+  papel.addEventListener("pointercancel", soltar);
+
+  // soltar o papel não é clicar nele
+  papel.addEventListener("click", (e) => {
+    if (arrastou) e.stopImmediatePropagation();
+  }, { capture: true });
+}
+
 function montar(lista) {
   const missoes = (Array.isArray(lista) ? lista : []).map(preparar).filter(Boolean);
   area.replaceChildren(...missoes.map((m) => {
     const papel = criarPapel(m);
     papel.addEventListener("click", () => abrir(m));
+    arrastavel(papel, m);
     return papel;
   }));
   if (!missoes.length) avisar("Nenhuma missão no quadro por enquanto.");

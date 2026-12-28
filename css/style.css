@@ -93,7 +93,12 @@ body::before {
   width: calc(var(--largura) * var(--tamanho) * 1cqw);
   transform: translate(-50%, -50%) rotate(calc(var(--giro) * 1deg));
   transition: transform .22s ease-out;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
+.area .papel.arrastando { cursor: grabbing; transition: none; }
 .area .papel:is(:hover, :focus-visible) {
   transform: translate(-50%, -52%) rotate(calc(var(--giro) * .3deg)) scale(1.05);
 }
@@ -316,6 +321,8 @@ body::before {
     position: static;
     width: calc(50% - 5px);
     transform: rotate(calc(var(--giro) * 1deg));
+    cursor: pointer;
+    touch-action: auto;
   }
   .area .papel.fragmento { width: 88%; }
   .area .papel:is(:hover, :focus-visible) { transform: rotate(0); }

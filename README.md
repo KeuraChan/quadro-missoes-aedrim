@@ -10,10 +10,19 @@ Site estático em HTML, CSS e JavaScript puro, sem build nem dependências. O si
 index.html         Página
 css/style.css      Visual do quadro, dos papéis e da leitura de perto
 js/app.js          Monta os papéis a partir dos dados e ajusta o tamanho das letras
+js/audio.js        Músicas, som do papel e volume
+js/entrada.js      Portas da taverna e controle de som
 data/missoes.js    As missões (é o único arquivo que muda no dia a dia)
 img/cartazes/      Ilustrações dos cartazes de caçada e procurado
-img/               Quadro, papel, selo e marca d'água do emblema
+img/               Quadro, papel, selo, marca d'água do emblema e imagens da entrada
 ```
+
+## Entrada, som e o quadro de tempo livre
+
+A abertura com as portas e o som seguem o [quadro de missões de tempo livre](https://keurachan.github.io/quadroMissoesRevival/), e um botão no canto inferior direito leva até ele.
+
+- As músicas tocam direto daquele site (pasta `music/`), sem cópia aqui. Se um arquivo mudar de nome lá, troque a lista em `js/audio.js`.
+- O volume começa em 35% e fica salvo no navegador com a mesma chave do outro site, então vale nos dois. O som do papel toca a 63% do volume da música.
 
 ## Formato das missões
 

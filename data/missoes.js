@@ -32,7 +32,7 @@ window.MISSOES = [
     "id": "plantas-medicinais",
     "tipo": "contrato",
     "titulo": "",
-    "texto": "Médico requisita ajuda para encontrar plantas medicinais enquanto estabiliza uma paciente.",
+    "texto": "Médico de Arco de Gelo requisita ajuda para encontrar plantas medicinais enquanto estabiliza uma paciente.",
     "contato": "o médico Asclépio",
     "recompensas": ["100 po"],
     "imagem": "",

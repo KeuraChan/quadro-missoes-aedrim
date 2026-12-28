@@ -210,7 +210,10 @@ function montar(lista) {
   const missoes = (Array.isArray(lista) ? lista : []).map(preparar).filter(Boolean);
   area.replaceChildren(...missoes.map((m) => {
     const papel = criarPapel(m);
-    papel.addEventListener("click", () => abrir(m));
+    papel.addEventListener("click", () => {
+      Som.arrancar();
+      abrir(m);
+    });
     arrastavel(papel, m);
     return papel;
   }));

@@ -13,12 +13,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Fondamento:ital@0;1&family=Grenze+Gotisch:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Pirata+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <main class="quadro">
+<body class="na-taverna">
+  <div class="fundo-taverna" aria-hidden="true"></div>
+
+  <main class="quadro" id="quadro">
     <h1 class="oculto">Quadro de Missões de Aedrim</h1>
     <div class="area" id="area"></div>
     <p class="aviso" id="aviso" hidden></p>
-    <noscript><p class="aviso">Ative o JavaScript para ver as missões.</p></noscript>
+    <noscript>
+      <style>.taverna, .controle-som { display: none; } .na-taverna .quadro { transform: none; }</style>
+      <p class="aviso">Ative o JavaScript para ver as missões.</p>
+    </noscript>
   </main>
 
   <dialog class="leitura" id="leitura" aria-label="Missão">
@@ -26,6 +31,28 @@
     <button class="fechar" type="button">Devolver ao quadro</button>
   </dialog>
 
+  <!-- entrada: portas da taverna, como no quadro de tempo livre -->
+  <div class="taverna" id="taverna">
+    <div class="letreiro">
+      <span class="letreiro-sub">Quadro de Missões de</span>
+      <span class="letreiro-titulo">Aedrim</span>
+    </div>
+    <div class="portas" aria-hidden="true">
+      <div class="porta porta-esquerda"><span class="macaneta"></span></div>
+      <div class="porta porta-direita"><span class="macaneta"></span></div>
+    </div>
+    <button class="entrar" id="entrar" type="button">Adentrar a Taverna</button>
+  </div>
+
+  <div class="controle-som">
+    <button class="silenciar" id="silenciar" type="button" aria-pressed="false" aria-label="Silenciar" title="Ligar ou desligar o som">♪</button>
+    <input class="volume" id="volume" type="range" min="0" max="100" step="1" aria-label="Volume da música e dos efeitos" title="Volume da música e dos efeitos">
+  </div>
+
+  <a class="outro-quadro" href="https://keurachan.github.io/quadroMissoesRevival/">Missões de tempo livre</a>
+
+  <script src="js/audio.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/entrada.js"></script>
 </body>
 </html>

@@ -131,7 +131,7 @@ window.MISSOES = [
     "tipo": "fragmento",
     "titulo": "",
     "texto": "Coletar 10 kg de pele de lobo vampiro",
-    "contato": "",
+    "contato": "Borin",
     "recompensas": ["15 po"],
     "imagem": "",
     "selo": false,

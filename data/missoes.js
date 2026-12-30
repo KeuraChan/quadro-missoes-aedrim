@@ -9,8 +9,8 @@ window.MISSOES = [
     "recompensas": ["5000 po"],
     "imagem": "",
     "selo": true,
-    "x": 9.3,
-    "y": 19.8,
+    "x": 10.3,
+    "y": 22,
     "tamanho": 1,
     "giro": -1
   },
@@ -23,10 +23,10 @@ window.MISSOES = [
     "recompensas": ["300 po"],
     "imagem": "img/cartazes/tigre-de-gelo.png",
     "selo": false,
-    "x": 22.1,
-    "y": 32,
-    "tamanho": 1,
-    "giro": 1
+    "x": 26.8,
+    "y": 44.9,
+    "tamanho": 0.8,
+    "giro": -6
   },
   {
     "id": "plantas-medicinais",
@@ -37,9 +37,9 @@ window.MISSOES = [
     "recompensas": ["100 po"],
     "imagem": "",
     "selo": true,
-    "x": 71.6,
-    "y": 43.7,
-    "tamanho": 1,
+    "x": 64.5,
+    "y": 44.3,
+    "tamanho": 0.8,
     "giro": 1
   },
   {
@@ -51,8 +51,8 @@ window.MISSOES = [
     "recompensas": ["8000 po"],
     "imagem": "",
     "selo": true,
-    "x": 55,
-    "y": 19.3,
+    "x": 48.1,
+    "y": 21,
     "tamanho": 1,
     "giro": -0.5
   },
@@ -81,7 +81,7 @@ window.MISSOES = [
     "selo": true,
     "x": 48.9,
     "y": 62.3,
-    "tamanho": 0.93,
+    "tamanho": 0.6,
     "giro": 0.5
   },
   {
@@ -107,22 +107,22 @@ window.MISSOES = [
     "recompensas": ["100 po"],
     "imagem": "",
     "selo": true,
-    "x": 10.7,
-    "y": 71.8,
-    "tamanho": 0.93,
+    "x": 10.8,
+    "y": 78.2,
+    "tamanho": 0.8,
     "giro": 15
   },
   {
     "id": "procurado-1",
     "tipo": "procurado",
-    "titulo": "",
+    "titulo": "Snik",
     "texto": "Vivo ou morto",
     "contato": "",
     "recompensas": ["5000 po"],
-    "imagem": "img/cartazes/snik-drawing.png",
+    "imagem": "img/cartazes/snik.png",
     "selo": false,
-    "x": 66.5,
-    "y": 82.5,
+    "x": 97.3,
+    "y": 96,
     "tamanho": 0.9,
     "giro": -1
   },
@@ -153,5 +153,19 @@ window.MISSOES = [
     "y": 77,
     "tamanho": 0.85,
     "giro": -9
+  },
+  {
+    "id": "estranhas-plantas-andando-estao",
+    "tipo": "contrato",
+    "titulo": "",
+    "texto": "Estranhas plantas andando estão causando problemas próximo de Queda Verde.",
+    "contato": "Orin, herbalista da cidade",
+    "recompensas": ["210 po e 1 Poção de Cura Superior"],
+    "imagem": "",
+    "selo": true,
+    "x": 72.9,
+    "y": 80,
+    "tamanho": 0.9,
+    "giro": -32
   }
 ];
